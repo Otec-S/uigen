@@ -10,7 +10,8 @@
       "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(''''private:'''', d[''''private'''']\\); print\\(''''permissions:'''', d.get\\(''''permissions''''\\)\\)\")",
       "Bash(claude doctor:*)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(git pull:*)"
     ]
   }
 }
