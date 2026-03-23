@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx vitest:*)",
+      "Bash(DATABASE_URL=\"file:./prisma/__tests__/test-debug.db\" npx prisma migrate deploy 2>&1)",
+      "Bash(start:*)",
+      "Skill(update-config)",
+      "Bash(gh repo:*)",
+      "Bash(curl:*)",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(''''private:'''', d[''''private'''']\\); print\\(''''permissions:'''', d.get\\(''''permissions''''\\)\\)\")",
+      "Bash(claude doctor:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
+    ]
+  }
+}
