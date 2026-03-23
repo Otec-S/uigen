@@ -69,7 +69,7 @@ export class MockLanguageModel implements LanguageModelV1 {
     if (promptLower.includes("form")) {
       componentType = "form";
       componentName = "ContactForm";
-    } else if (promptLower.includes("card")) {
+    } else if (promptLower.includes("card") || promptLower.includes("pricing")) {
       componentType = "card";
       componentName = "Card";
     }
@@ -284,35 +284,46 @@ export default ContactForm;`;
       case "card":
         return `import React from 'react';
 
-const Card = ({ 
-  title = "Welcome to Our Service", 
-  description = "Discover amazing features and capabilities that will transform your experience.",
-  imageUrl,
-  actions 
-}) => {
-  return (
-    <div className="bg-white rounded-lg shadow-md overflow-hidden">
-      {imageUrl && (
-        <img 
-          src={imageUrl} 
-          alt={title}
-          className="w-full h-48 object-cover"
-        />
-      )}
-      <div className="p-6">
-        <h3 className="text-xl font-semibold mb-2">{title}</h3>
-        <p className="text-gray-600 mb-4">{description}</p>
-        {actions && (
-          <div className="mt-4">
-            {actions}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-};
+const features = [
+  "Unlimited projects & workspaces",
+  "Priority support & SLA guarantee",
+  "Advanced analytics dashboard",
+  "Custom integrations & API access",
+  "Team collaboration tools",
+];
 
-export default Card;`;
+const FeatureItem = ({ text }) => (
+  <li className="flex items-center gap-3 text-sm text-gray-600">
+    <svg className="w-5 h-5 text-indigo-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    {text}
+  </li>
+);
+
+const PricingCard = () => (
+  <article className="bg-white rounded-2xl shadow-lg overflow-hidden ring-1 ring-gray-100 w-full max-w-sm">
+    <div className="bg-indigo-600 px-8 py-6">
+      <p className="text-indigo-200 text-sm font-medium uppercase tracking-widest mb-1">Pro Plan</p>
+      <div className="flex items-end gap-1">
+        <span className="text-white text-5xl font-bold">$49</span>
+        <span className="text-indigo-300 text-lg mb-1">/mo</span>
+      </div>
+      <p className="text-indigo-200 text-sm mt-2">Everything you need to scale your team.</p>
+    </div>
+    <div className="px-8 py-6">
+      <ul className="space-y-3 mb-8">
+        {features.map((f) => <FeatureItem key={f} text={f} />)}
+      </ul>
+      <button className="w-full bg-indigo-600 text-white py-3 px-6 rounded-xl font-semibold transition-colors hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+        Get started
+      </button>
+      <p className="text-center text-xs text-gray-400 mt-4">No credit card required · Cancel anytime</p>
+    </div>
+  </article>
+);
+
+export default PricingCard;`;
 
       default:
         return `import { useState } from 'react';
@@ -369,7 +380,7 @@ export default Counter;`;
       case "form":
         return "    console.log('Form submitted:', formData);";
       case "card":
-        return '      <div className="p-6">';
+        return '        Get started';
       default:
         return "  const increment = () => setCount(count + 1);";
     }
@@ -380,7 +391,7 @@ export default Counter;`;
       case "form":
         return "    console.log('Form submitted:', formData);\n    alert('Thank you! We\\'ll get back to you soon.');";
       case "card":
-        return '      <div className="p-6 hover:bg-gray-50 transition-colors">';
+        return '        Start free trial';
       default:
         return "  const increment = () => setCount(prev => prev + 1);";
     }
@@ -388,22 +399,12 @@ export default Counter;`;
 
   private getAppCode(componentName: string): string {
     if (componentName === "Card") {
-      return `import Card from '@/components/Card';
+      return `import PricingCard from '@/components/Card';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center p-8">
-      <div className="w-full max-w-md">
-        <Card 
-          title="Amazing Product"
-          description="This is a fantastic product that will change your life. Experience the difference today!"
-          actions={
-            <button className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors">
-              Learn More
-            </button>
-          }
-        />
-      </div>
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-slate-100 flex items-center justify-center p-8">
+      <PricingCard />
     </div>
   );
 }`;
